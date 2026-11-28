@@ -1,0 +1,9 @@
+.env
+.env.*
+.secrets/
+Server/
+data/
+textbook/
+教师/
+*对话日志*
+*聊天记录*
