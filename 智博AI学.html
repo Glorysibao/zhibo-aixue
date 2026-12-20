@@ -301,8 +301,8 @@
       && matchMedia('(pointer: coarse)').matches
       && Math.min(screen.width, screen.height) <= 600;
     const phone = navigator.userAgentData?.mobile || /iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent) || compactTouchScreen;
-    if (phone) {document.documentElement.classList.add('phone-layout');document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,minimum-scale=0.5,maximum-scale=3,viewport-fit=cover';}
-  })();</script><title>智博AI学</title><style>@layer zb-repairs,zhibo-theme-runtime;
+    if (phone || (location.protocol==='file:' && (location.hash==='#ai-demo'||(window!==top && location.hash==='#phone-preview')))) {document.documentElement.classList.add('phone-layout');document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,minimum-scale=0.5,maximum-scale=3,viewport-fit=cover';}
+  })();</script><title>智博AI学</title><style>@layer zphone,zb-repairs,zhibo-theme-runtime;
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#fff;color:#242938;font-family:Inter,"Microsoft YaHei",sans-serif}.scene{position:relative;width:100%;height:100%;overflow:hidden;background:#fcfdff;isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%}.top{position:absolute;inset:0 0 auto;height:68px;display:flex;align-items:center;justify-content:flex-end;padding:0 34px;background:#ffffff90;backdrop-filter:blur(18px);border-bottom:1px solid #dce5f080;z-index:2}button{font:inherit;cursor:pointer}.hero{position:absolute;left:0;right:0;top:54%;bottom:auto;text-align:center}h1{font-size:clamp(40px,calc(var(--zhibo-vw,1vw) * 4.3),66px);font-weight:800;letter-spacing:.05em;margin:0;color:#426bc2d9;text-shadow:0 2px 1px #ffffffcc,0 0 28px #7ea8ff77,0 0 65px #a8c8ff66}.sub{margin:17px 0 0;color:#9ba4b5;font-size:14px;letter-spacing:.15em}
 .typing{height:27px;font-size:16px;letter-spacing:.045em;color:#6c83ac;display:flex;align-items:center;justify-content:center;white-space:pre}.cursor{display:inline-block;color:#537fd1;margin-left:3px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.actions{display:flex;justify-content:center;gap:24px;margin-top:32px}.entry{position:relative;overflow:hidden;min-width:222px;padding:21px 34px;text-align:center;border:1px solid transparent;border-radius:8px;transition:transform .25s,background .25s,border-color .25s}.entry strong{display:block;font-size:24px;letter-spacing:.08em;font-weight:650}.entry small{display:block;font-size:14px;margin-top:8px;letter-spacing:.04em;opacity:.75}.play{background:#e7f0ff;color:#4879c4}.entry:hover{transform:translateY(-3px);background:#d9e8ff;border-color:#c3d9ff}.entry:active{transform:translateY(-2px) scale(.98)}.entry:focus-visible{outline:2px solid #759ce5;outline-offset:4px}@media(max-height:550px){.actions{margin-top:18px;gap:20px}.entry{padding:14px 25px}.sub{margin-top:10px}.entry strong{font-size:21px}.entry small{margin-top:5px}}
 h1{position:relative;display:inline-block;color:#123875;text-shadow:0 0 32px #8db5f529;cursor:default}
@@ -6748,7 +6748,7 @@ Creative Commons may be contacted at creativecommons.org.
 <meta name="zhibo-local-client" content="5de75a7d59f7c577f9aabe79acba850636d195d6a70d8ca0a53298c9c6337eb9">
 <meta name="zhibo-api-base" content="https://e5.toadiago.top:4514">
 <script>(()=>{const root=document.documentElement,phone=root.classList.contains('phone-layout'),scale=()=>!phone?1:(root.dataset.phoneOrientation==='portrait'||matchMedia('(orientation:portrait)').matches)?.95:.8;window.ZhiboDisplay={get scale(){return scale();},cssPixels:value=>value/scale()};if(!phone)return;function update(){const factor=scale();root.style.zoom=String(factor);root.style.setProperty('--zhibo-vw',((root.clientWidth||innerWidth)/factor/100)+'px');root.style.setProperty('--zhibo-vh',((root.clientHeight||innerHeight)/factor/100)+'px');}update();for(const e of ['resize','orientationchange'])addEventListener(e,update);for(const e of ['fullscreenchange','webkitfullscreenchange','zhibo-phone-layout'])document.addEventListener(e,update);})();</script><script>(()=>{try{document.documentElement.dataset.colorMode=localStorage.getItem('zhibo-color-mode')==='dark'?'dark':'light';}catch{document.documentElement.dataset.colorMode='light';}})();
-</script><meta name="zhibo-upgrade-schema" content="2026-12-12"><meta name="zhibo-build-version" content="da1f6b0259fedc10f75da6a3"><style id="rollback-requested-fixes">@layer zhibo-theme-runtime{
+</script><meta name="zhibo-upgrade-schema" content="2026-12-12"><meta name="zhibo-build-version" content="af9ec9b4b7522a427846d7b5"><style id="rollback-requested-fixes">@layer zhibo-theme-runtime{
  html[data-appearance=material][data-color-mode] body :is(.community-rich,.profile-bio-preview,.source-material,.study-source-example,.study-source-solution,.study-explanation,.study-generated-explanation,.study-ai-explanation,.study-answer) :is(code,pre,blockquote,th,mark){color:var(--onSurface)!important;background:var(--surfaceContainerHigh)!important;border-color:var(--outlineVariant)!important}
  html[data-appearance=material][data-color-mode] body :is(.source-material,.study-source-example,.study-source-solution,.study-explanation,.study-generated-explanation,.study-ai-explanation,.study-answer,.source-section,.study-method,.source-details){border:0!important;border-radius:16px!important;background:var(--surfaceContainerLow)!important;color:var(--onSurface)!important;box-shadow:none!important;padding:18px 20px!important}
  html[data-appearance=material][data-color-mode] body #lesson-detail-screen details{border:0!important;border-radius:16px!important;background:var(--surfaceContainerLow)!important;color:var(--onSurface)!important;box-shadow:none!important;margin-block:12px!important;overflow:clip}
@@ -9250,7 +9250,210 @@ html[data-appearance=sytm] body .top button.account-badge img{margin:0!important
 html[data-appearance=sytm] #workspace .book-card{border-radius:5px!important}
 html[data-appearance=sytm] #workspace .conclusion-entry :is(b,span,small,i){border-radius:4px!important}
 html[data-mobile-drawer][data-appearance=sytm] body #workspace .workspace-sidebar{background:var(--sy-sheet)!important;border-radius:0!important}
-}</style><style id="game-loading-m3">
+}</style><style id="phone-ui-and-assistant">@layer zphone {
+#za,#za *{box-sizing:border-box}
+#za{--paper:var(--surface,#fffdf5);--ink:var(--onSurface,#332f23);--accent:var(--primary,#39644e);--mist:color-mix(in srgb,var(--accent) 10%,var(--paper));--rule:color-mix(in srgb,var(--ink) 16%,transparent);--shadow:0 8px 28px #12223826;color:var(--ink);font:14px/1.55 system-ui,sans-serif;position:fixed;inset:0;pointer-events:none;z-index:2147483000}
+html[data-color-mode=dark] #za{--paper:var(--surface,#232925);--ink:var(--onSurface,#ebf2e9);--accent:var(--primary,#9cdbbc)}
+#za [hidden],#za[hidden]{display:none!important}
+#za>*{pointer-events:auto;position:absolute}
+#za button{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;background:none!important;color:inherit!important;box-shadow:none!important;border:0!important;border-radius:14px!important;font:600 14px/1.25 system-ui!important;min-height:40px;min-width:40px;padding:0 9px;cursor:pointer}
+#za button[hidden]{display:none!important}
+#za button:hover,#za button:active,#za button[aria-pressed=true]{background:var(--mist)!important}
+#za button:focus-visible{outline:2px solid currentColor!important}
+#za button:disabled{opacity:.45}
+#za svg{flex:none}
+#za .paper{background:var(--paper);box-shadow:var(--shadow);border:1px solid var(--rule);border-radius:20px}
+#za .menu{right:12px;top:calc(var(--edge) + 6px);width:182px;padding:6px;animation:zaIn .18s ease-out;z-index:6;max-height:calc(100% - var(--edge) - 12px);overflow:auto}
+#za .menu button{width:100%;justify-content:flex-start;gap:14px;padding:0 16px;min-height:50px}
+#za .menu svg,#za .answer strong{color:var(--accent)}
+#za .veil{inset:0;z-index:5;background:#10233a16}
+#za .bar{top:0;left:0;right:0;min-height:var(--edge);background:var(--paper);border-bottom:1px solid var(--rule);z-index:4;padding:calc(5px + env(safe-area-inset-top,0px)) 6px 5px;display:flex;align-items:center;gap:3px}
+#za .bar textarea{font:16px/22px system-ui!important;flex:1;min-width:0;background:var(--mist)!important;color:var(--ink)!important;resize:none;box-shadow:none!important;border:0!important;border-radius:19px!important;padding:9px 14px!important;min-height:40px;max-height:84px;scrollbar-width:none}
+#za .bar textarea::-webkit-scrollbar{display:none}
+#za .bar textarea::placeholder{color:var(--ink);opacity:.65}
+#za .primary{background:var(--accent)!important;color:var(--paper)!important;border-radius:20px!important}
+#za button.primary:hover,#za button.primary:active{background:var(--accent)!important;opacity:.85}
+#za .ref{top:var(--bottom);left:0;right:0;z-index:3;background:var(--paper);padding:4px 10px 8px;box-shadow:var(--shadow)}
+#za .quote{display:flex;align-items:center;gap:5px}
+#za .quote span{flex:1;overflow:auto;max-height:62px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:3px solid var(--accent);padding-left:8px}
+#za .quick{display:flex;gap:5px}
+#za .quick button{background:var(--mist)!important;flex:1;font-size:13px!important}
+#za .draw{left:0;top:var(--bottom);width:100%;height:calc(100% - var(--bottom));max-width:none!important;max-height:none!important;touch-action:none!important;z-index:1;cursor:crosshair}
+#za .tools{bottom:calc(12px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:2;width:min(94%,440px);padding:6px 12px}
+#za .tools>div{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#za .tools .lg-grab{display:grid!important;place-items:center;justify-content:center!important;cursor:grab;touch-action:none;height:22px;margin:-4px auto 0}
+#za .tools .lg-grab:before{content:'';width:44px;height:4px;border-radius:6px;background:currentColor;opacity:.4}
+#za .tools .lg-grab:active{cursor:grabbing}
+#za .lg-tip{background:#ffc322aa;border:1px solid #bb7600;border-radius:100%;z-index:8;transform:translate(-50%,-50%);pointer-events:none}
+#za .tools small{display:block;text-align:center;font-size:12px;padding:4px;color:var(--accent)}
+#za input[type=range]{flex:1;min-width:60px;accent-color:var(--accent);height:30px}
+#za .answer{top:var(--bottom);left:0;right:0;display:flex;flex-direction:column;height:calc((100% - var(--bottom))*var(--part));border-radius:0 0 20px 20px;overflow:hidden;transition:height .22s;animation:zaIn .24s ease-out;z-index:2}
+#za .head{display:flex;align-items:center;gap:3px;padding:0 9px;border-bottom:1px solid var(--rule)}
+#za .head strong{white-space:nowrap;flex:1;font-size:13px}
+#za .head button{font-size:13px!important;padding:0 6px;min-width:32px}
+#za .assistant-messages{background:none!important;border:0!important;display:block!important;overflow:auto!important;overscroll-behavior:contain;min-height:0!important;flex:1!important;height:auto!important;max-height:none!important;padding:8px 15px!important;overflow-wrap:anywhere}
+#za .assistant-message{width:auto!important;max-width:100%!important;margin:6px 0 14px!important;display:block!important;color:inherit!important;background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+#za .assistant-message small{color:var(--accent);font-size:12px}
+#za .assistant-message-body{font:15px/1.65 system-ui;background:none!important;border:none!important;box-shadow:none!important;padding:3px 0!important;overflow-x:auto}
+#za .assistant-message-body p{margin:3px 0 8px}
+#za .user .assistant-message-body{background:var(--mist)!important;padding:9px 12px!important;border-radius:15px}
+#za .assistant-guided-card{max-height:40%;overflow:auto}
+#za .grip{touch-action:none;cursor:ns-resize;width:100%;min-height:28px;border-radius:0!important}
+#za .grip:before{content:'';width:48px;height:5px;border-radius:9px;background:var(--rule)}
+#za .state{font-size:12px;padding:0 14px;max-height:44px;overflow:auto}
+#za .sample{top:var(--edge);inset-inline:0;bottom:0;overflow:auto;padding:32px 7%;background:var(--paper);z-index:0;font-size:16px;line-height:1.85}
+#za .sample h2{font-size:25px;letter-spacing:.04em;margin:12px 0}
+#za .sample small{font-size:13px;color:var(--accent)}
+#za .sample section{border-radius:20px;background:var(--mist);padding:20px;margin:22px 0}
+#za .sample b{display:block;font:600 21px/2 Georgia,serif}
+#za .sample:after{display:block;content:'';height:60vh}
+#za .sample button{background:var(--mist)!important}
+#za .sample ~ .veil{z-index:5}
+@keyframes zaIn{from{opacity:0;transform:translateY(-12px)}}
+@media (max-width:360px){#za .tools>div{gap:0!important}#za .tools button{padding-inline:6px!important}#za .head button{padding-inline:4px!important}}
+@media (max-height:480px){
+ #za .head{height:34px;min-height:34px}
+ #za .answer{min-height:130px}
+ #za .answer .state{font-size:11px}
+ #za .grip{min-height:20px}
+ #za .answer .assistant-messages{padding-block:0!important}
+ #za .tools{bottom:4px;padding-block:2px!important}
+ #za .tools .lg-grab{height:18px!important}
+ #za .tools small{padding:0!important}
+ #za .tools button{min-height:35px!important}
+ #za .sample{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){#za *{animation:none!important;transition:none!important}}
+
+html[data-appearance=pixel] body #za#za{
+ --paper:var(--ui-panel);--mist:var(--ui-panel-alt);--ink:var(--ui-text);--accent:var(--ui-accent);--rule:var(--ui-line);--shadow:3px 3px 0 #251f1852;
+ font-family:var(--pixel-font)!important;
+ & .tools{padding-inline:9px}
+ & .tools .lg-grab:before{border-radius:0}
+ & :is(.paper,.bar,.ref,.sample section,.assistant-message-body,.grip:before,button,textarea){border-radius:0!important}
+ & :is(button,textarea,.assistant-message-body,.sample b,.sample h2,.sample h3,.head strong,output,small){font-family:var(--pixel-font)!important;font-weight:400!important}
+ & .sample{background-color:var(--ui-bg);background-image:radial-gradient(var(--rule) .45px,transparent .65px);background-size:6px 6px}
+ & .sample section{background:var(--paper);border:2px solid var(--rule);box-shadow:var(--shadow)}
+ & .sample b{font-size:clamp(15px,5.3vw,21px)!important}
+ & :is(.paper,.bar,.ref){border:2px solid var(--rule);box-shadow:inset 1px 1px #fff4,var(--shadow)}
+ & .menu{padding:5px}
+ & .menu button+button{border-top:1px dashed var(--rule)!important}
+ & :is(.tools,.quick,.bar,.sample) button,& .bar textarea{background:var(--mist)!important;border:1px solid var(--rule)!important;box-shadow:inset 1px 1px #fff4,2px 2px var(--rule)!important}
+ & .bar textarea{box-shadow:inset 2px 2px #211d1429!important;background:var(--paper)!important}
+ & button:is(.primary,:hover,[aria-pressed=true]){background:var(--ui-selection)!important;color:var(--ink)!important}
+ & button:active{translate:2px 2px;box-shadow:none!important}
+ & .head{border-bottom:1px dashed var(--rule)}
+ & .user .assistant-message-body{border-left:3px solid var(--accent)!important}
+ & svg{shape-rendering:crispEdges;stroke-linecap:square;stroke-linejoin:miter}
+ & input[type=range]{appearance:none;background:var(--rule);height:4px;border-radius:0}
+ & input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:20px;background:var(--ui-selection);border:2px solid var(--ink);border-radius:0}
+}
+
+html[data-appearance=sytm] body #za#za{
+ --paper:var(--sytm-bar);--ink:var(--sytm-ink);--rule:var(--sytm-edge);--accent:var(--sytm-ink);--mist:var(--sytm-pane);
+ font-family:var(--ap-font,system-ui);
+ & :is(.paper,.bar,.ref){background:var(--sytm-glass),var(--sytm-pane)!important;border:1px solid var(--sytm-edge)!important;box-shadow:inset 0 1px 1px var(--sytm-edge),0 8px 24px #23488229!important;backdrop-filter:blur(20px) saturate(155%);-webkit-backdrop-filter:blur(20px) saturate(155%)}
+ & .sample{background:radial-gradient(ellipse at 88% 15%,#ffffff80,transparent 35%),linear-gradient(135deg,#abcff7,#dceafd 55%,#bbd7f3)}
+ & :is(.menu,.tools,.quick,.bar,.sample) button,& .sample section,& .bar textarea,& .user .assistant-message-body{
+  background:var(--sytm-glass)!important;color:var(--sytm-ink)!important;border:1px solid var(--sytm-edge)!important;box-shadow:inset 0 1px 1px var(--sytm-edge),0 4px 12px #23488222!important}
+ & .menu{padding:8px;border-radius:26px}
+ & .menu button{border-radius:18px!important}
+ & .menu button+button{margin-top:6px}
+ & button:is(.primary,[aria-pressed=true]){background:var(--primaryContainer)!important;color:var(--onPrimaryContainer)!important}
+ & button:active{filter:brightness(.9)}
+ & .grip:before{background:var(--ink);opacity:.38}
+ & .answer{border-radius:0 0 26px 26px}
+}
+html[data-appearance=sytm][data-color-mode=dark] body #za#za .sample{background:radial-gradient(ellipse at 85% 15%,#35639c,transparent 40%),linear-gradient(140deg,#172d4c,#0f2037)}
+
+/* Mobile drawer settings, single-row top bar & anti-clipping (superstring / buttons) */
+.zdock,.zprefs{display:none!important}
+html[data-mobile-drawer] body.mode-open{
+ --phone-header:calc(52px + env(safe-area-inset-top,0px))!important;
+ --flow-top:var(--phone-header)!important;
+}
+html[data-mobile-drawer] body.mode-open .top:not(#x#y#z#q#r){
+ display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:nowrap!important;
+ height:var(--phone-header)!important;min-height:var(--phone-header)!important;padding:env(safe-area-inset-top,0px) 12px 0!important;
+}
+html[data-mobile-drawer] body.mode-open .top:not(#x#y#z#q#r)>:is(.account-badge,.theme-toggle,.phone-direction-toggle,#phone-fullscreen,.site-notice-reopen,.assistant-welcome){display:none!important}
+html[data-mobile-drawer] body.mode-open .top:not(#x#y#z#q#r)>:is(.sidebar-collapse,#ai-assistant){
+ position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;min-height:44px!important;height:44px!important;min-width:44px!important}
+html[data-mobile-drawer] body.mode-open .top:not(#x#y#z#q#r) #ai-assistant{
+ margin-left:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:112px!important;max-width:none!important;border-radius:24px!important;padding:0 10px!important}
+html[data-mobile-drawer] body.mode-open #ai-assistant:not(#x#y#z#q#r) .assistant-label{
+ display:inline!important;visibility:visible!important;opacity:1!important;width:auto!important;font-size:14px!important;white-space:nowrap!important}
+html[data-mobile-drawer] body.mode-open #ai-assistant .assistant-model-anchor{
+ position:relative!important;display:grid!important;place-items:center!important;flex:0 0 28px!important;width:28px!important;height:28px!important}
+html[data-mobile-drawer][data-appearance=sytm] #ai-assistant .assistant-model-anchor{
+ position:relative!important;display:grid!important;place-items:center!important;flex:0 0 30px!important;width:30px!important;height:30px!important}
+html[data-mobile-drawer][data-appearance=sytm] #ai-assistant #fw-emblem{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;translate:none!important}
+
+/* Prevent top-bar button collisions in custom diagnostic flow, pinned tasks, and game window */
+html[data-mobile-drawer] body.mode-open.custom-flow-active .top:not(#x#y#z#q#r)>:is(.sidebar-collapse,#ai-assistant){
+ display:none!important;pointer-events:none!important}
+html[data-mobile-drawer] body.mode-open.game-windowed .top:not(#x#y#z#q#r)>.sidebar-collapse{
+ display:none!important;pointer-events:none!important}
+html[data-mobile-drawer] body.mode-open.game-windowed .game-header-exit:not([hidden]){
+ left:12px!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;min-height:36px!important;padding:6px 12px!important;display:inline-flex!important;align-items:center!important}
+html[data-mobile-drawer] body.mode-open.game-windowed .game-player{
+ top:var(--zb-header-edge,var(--phone-header))!important}
+html[data-mobile-drawer] body.mode-open:not(.custom-flow-active):not(.game-windowed) .top .custom-pinned:not([hidden]):not(.zb-pin-stacked){
+ left:62px!important;right:132px!important;width:auto!important;max-width:calc(100vw - 194px)!important;transform:translateY(-50%)!important}
+
+/* Prevent fixed superstring canvases & welcome bubbles from clipping over drawers, AI sheets, and modals */
+html[data-mobile-drawer] body:has(#workspace .workspace-sidebar[aria-hidden=false]) :is(.custom-string-canvas,.custom-model-welcome,#universe,.string-trigger),
+html[data-mobile-drawer].za-editing body :is(.custom-string-canvas,.custom-model-welcome,#universe,.string-trigger),
+html[data-mobile-drawer] body:is(.profile-open,.game-windowed,:has(#assistant-dialog[open]:not(.assistant-learning-mode)),:has(#appearance-dialog[open]),:has(.account-overlay:not([hidden])),:has(.site-notice-detail:not([hidden])),:has(#phone-landscape-gate[open]),:has(.top>.custom-pinned[open]:not([hidden]))) :is(.custom-string-canvas,.custom-model-welcome,#universe,.string-trigger){
+ visibility:hidden!important;pointer-events:none!important}
+
+/* Mobile drawer container & integrated settings sheet */
+html[data-mobile-drawer] body.mode-open #workspace:not(#x#y#z#q#r) .workspace-sidebar{
+ top:var(--zb-content-top,var(--zb-header-edge,var(--phone-header)))!important;bottom:0!important;height:auto!important;max-height:none!important;
+ display:flex!important;flex-direction:column!important;overflow:hidden!important;
+ background-color:var(--zpanel)!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;
+}
+html[data-mobile-drawer] .workspace-sidebar{--zpanel:#f5efdd;--zborder:color-mix(in srgb,currentColor 16%,transparent)}
+html[data-mobile-drawer]:is([data-appearance=material],[data-appearance=sytm]) .workspace-sidebar{--zpanel:var(--surfaceContainerLow,#edf3fc)}
+html[data-mobile-drawer][data-color-mode=dark] .workspace-sidebar{--zpanel:#202433}
+html[data-mobile-drawer][data-appearance=sytm] body #workspace:not(#x#y#z#q#r) .workspace-sidebar{background:var(--sytm-bar)!important}
+
+html[data-mobile-drawer] #workspace:not(#x#y#z#q#r){
+ & .sidebar-foot,& .custom-history:has(.custom-history-list>p:only-child){display:none!important}
+ & .custom-root:has(.custom-history-list>p:only-child){grid-template-columns:1fr!important;grid-template-rows:auto auto!important}
+ & .study-primary-nav{overflow-y:auto!important;min-height:0!important;flex:1 1 0!important;overscroll-behavior:contain!important}
+ & .zdock{display:flex!important;flex:none!important;gap:8px;padding:10px 6px;border-top:1px solid var(--zborder)}
+ & :is(.zdock,.zprefs) button{position:relative;display:flex!important;align-items:center;justify-content:center;gap:6px;min-height:46px;flex:1;border:1px solid var(--zborder)!important;background:color-mix(in srgb,currentColor 5%,transparent)!important;color:inherit!important;font-family:inherit;font-size:14px;font-weight:600;border-radius:14px!important;box-shadow:none!important;cursor:pointer}
+ & :is(.zdock,.zprefs) button:active{background:var(--zborder)!important}
+ & .zsettings>:is(.study-primary-nav,.home-link,.zdock){display:none!important}
+ & .zsettings .zprefs{display:block!important;overflow:auto!important;flex:1 1 0!important;min-height:0!important;padding:0 10px 16px;overscroll-behavior:contain}
+ & .zprefs button{width:100%;justify-content:space-between;padding:0 14px;margin:4px 0}
+ & .zprefs button[hidden]{display:none!important}
+ & .zprefs small{display:block;padding:18px 10px 6px;opacity:.75}
+ & .zprefs span{font-size:13px;opacity:.8}
+ & .zprefs a{display:block;text-align:center;padding:20px 0;color:inherit;font-size:12px}
+ & .zprefs .zback{position:sticky;top:0;z-index:1;background:var(--zpanel)!important;border:none!important;justify-content:flex-start;font-size:18px;padding-left:4px}
+}
+html[data-mobile-drawer][data-appearance=pixel] body #workspace:not(#x#y#z#q#r) :is(.zdock,.zprefs) button,
+html[data-mobile-drawer][data-appearance=pixel] body.mode-open .top:not(#x#y#z#q#r) #ai-assistant{
+ border-radius:0!important;font-family:var(--pixel-font)!important;background:var(--ui-panel)!important;border:1px solid var(--ui-line)!important;box-shadow:2px 2px var(--ui-line)!important;color:var(--ui-text)!important
+}
+html[data-mobile-drawer][data-appearance=pixel] body #workspace:not(#x#y#z#q#r) .zprefs .zback{
+ background:var(--zpanel)!important;border:none!important;box-shadow:none!important
+}
+html[data-mobile-drawer][data-appearance=sytm] body #workspace:not(#x#y#z#q#r) :is(.zdock,.zprefs) button{
+ background:var(--sytm-glass)!important;color:var(--sytm-ink)!important;border:1px solid var(--sytm-edge)!important;box-shadow:inset 0 1px 1px var(--sytm-edge),0 4px 12px #23488222!important;backdrop-filter:blur(15px)
+}
+html[data-mobile-drawer][data-appearance=sytm] body #workspace:not(#x#y#z#q#r) .zprefs .zback{
+ background:var(--sytm-bar)!important;border:none!important;box-shadow:none!important
+}
+html[data-mobile-drawer] .znew:after{content:'';position:absolute;right:5px;top:5px;background:#ec5353;width:8px;height:8px;border-radius:50%}
+@media(orientation:landscape) and (max-height:500px){
+ html[data-mobile-drawer] #home-screen:not(#x#y#z#q){overflow-y:auto!important;align-content:safe center!important}
+}
+}
+</style><style id="game-loading-m3">
  @keyframes zb-shapes{0.0000%{clip-path:polygon(99.80% 50.00%,98.50% 52.82%,94.92% 55.25%,89.93% 57.04%,84.93% 58.28%,84.39% 60.29%,88.10% 63.87%,91.52% 67.91%,93.42% 71.80%,93.13% 74.90%,90.59% 76.70%,86.27% 77.00%,81.06% 76.06%,76.11% 74.63%,74.63% 76.11%,76.06% 81.06%,77.00% 86.27%,76.70% 90.59%,74.90% 93.13%,71.80% 93.42%,67.91% 91.52%,63.87% 88.10%,60.29% 84.39%,58.28% 84.93%,57.04% 89.93%,55.25% 94.92%,52.82% 98.50%,50.00% 99.80%,47.18% 98.50%,44.75% 94.92%,42.96% 89.93%,41.72% 84.93%,39.71% 84.39%,36.13% 88.10%,32.09% 91.52%,28.20% 93.42%,25.10% 93.13%,23.30% 90.59%,23.00% 86.27%,23.94% 81.06%,25.37% 76.11%,23.89% 74.63%,18.94% 76.06%,13.73% 77.00%,9.41% 76.70%,6.87% 74.90%,6.58% 71.80%,8.48% 67.91%,11.90% 63.87%,15.61% 60.29%,15.07% 58.28%,10.07% 57.04%,5.08% 55.25%,1.50% 52.82%,0.20% 50.00%,1.50% 47.18%,5.08% 44.75%,10.07% 42.96%,15.07% 41.72%,15.61% 39.71%,11.90% 36.13%,8.48% 32.09%,6.58% 28.20%,6.87% 25.10%,9.41% 23.30%,13.73% 23.00%,18.94% 23.94%,23.89% 25.37%,25.37% 23.89%,23.94% 18.94%,23.00% 13.73%,23.30% 9.41%,25.10% 6.87%,28.20% 6.58%,32.09% 8.48%,36.13% 11.90%,39.71% 15.61%,41.72% 15.07%,42.96% 10.07%,44.75% 5.08%,47.18% 1.50%,50.00% 0.20%,52.82% 1.50%,55.25% 5.08%,57.04% 10.07%,58.28% 15.07%,60.29% 15.61%,63.87% 11.90%,67.91% 8.48%,71.80% 6.58%,74.90% 6.87%,76.70% 9.41%,77.00% 13.73%,76.06% 18.94%,74.63% 23.89%,76.11% 25.37%,81.06% 23.94%,86.27% 23.00%,90.59% 23.30%,93.13% 25.10%,93.42% 28.20%,91.52% 32.09%,88.10% 36.13%,84.39% 39.71%,84.93% 41.72%,89.93% 42.96%,94.92% 44.75%,98.50% 47.18%);transform:rotate(0deg)}
 14.2857%{clip-path:polygon(99.80% 50.00%,99.29% 52.87%,97.83% 55.59%,95.66% 58.05%,93.13% 60.22%,90.67% 62.17%,88.84% 64.14%,88.98% 66.81%,89.61% 69.89%,90.16% 73.18%,90.23% 76.46%,89.60% 79.48%,88.15% 82.01%,85.91% 83.88%,83.05% 85.03%,79.80% 85.52%,76.47% 85.56%,73.33% 85.47%,70.67% 85.80%,69.05% 87.93%,67.56% 90.70%,65.86% 93.57%,63.81% 96.13%,61.39% 98.04%,58.65% 99.04%,55.73% 99.04%,52.80% 98.08%,50.00% 96.37%,47.42% 94.25%,45.07% 92.16%,42.82% 90.71%,40.21% 91.30%,37.29% 92.46%,34.14% 93.57%,30.93% 94.22%,27.84% 94.12%,25.10% 93.13%,22.87% 91.25%,21.24% 88.63%,20.20% 85.52%,19.58% 82.24%,19.12% 79.13%,18.34% 76.57%,15.95% 75.35%,12.97% 74.36%,9.84% 73.18%,6.97% 71.61%,4.67% 69.55%,3.20% 67.03%,2.70% 64.16%,3.14% 61.11%,4.34% 58.05%,5.97% 55.15%,7.62% 52.47%,8.67% 50.00%,7.62% 47.53%,5.97% 44.85%,4.34% 41.95%,3.14% 38.89%,2.70% 35.84%,3.20% 32.97%,4.67% 30.45%,6.97% 28.39%,9.84% 26.82%,12.97% 25.64%,15.95% 24.65%,18.34% 23.43%,19.12% 20.87%,19.58% 17.76%,20.20% 14.48%,21.24% 11.37%,22.87% 8.75%,25.10% 6.87%,27.84% 5.88%,30.93% 5.78%,34.14% 6.43%,37.29% 7.54%,40.21% 8.70%,42.82% 9.29%,45.07% 7.84%,47.42% 5.75%,50.00% 3.63%,52.80% 1.92%,55.73% 0.96%,58.65% 0.96%,61.39% 1.96%,63.81% 3.87%,65.86% 6.43%,67.56% 9.30%,69.05% 12.07%,70.67% 14.20%,73.33% 14.53%,76.47% 14.44%,79.80% 14.48%,83.05% 14.97%,85.91% 16.12%,88.15% 17.99%,89.60% 20.52%,90.23% 23.54%,90.16% 26.82%,89.61% 30.11%,88.98% 33.19%,88.84% 35.86%,90.67% 37.83%,93.13% 39.78%,95.66% 41.95%,97.83% 44.41%,99.29% 47.13%);transform:rotate(90deg)}
 28.5714%{clip-path:polygon(97.78% 50.00%,97.70% 52.78%,97.09% 55.50%,95.29% 57.99%,93.59% 60.33%,91.96% 62.56%,90.41% 64.71%,88.90% 66.78%,87.43% 68.80%,85.99% 70.78%,84.57% 72.74%,83.16% 74.68%,81.74% 76.63%,80.31% 78.60%,78.86% 80.59%,77.38% 82.63%,75.86% 84.73%,74.28% 86.91%,72.62% 89.18%,70.88% 91.58%,68.93% 93.88%,66.34% 94.90%,63.70% 95.78%,61.02% 96.50%,58.13% 96.10%,55.28% 95.18%,52.58% 94.30%,50.00% 93.46%,47.52% 92.65%,45.11% 91.87%,42.75% 91.11%,40.44% 90.35%,38.14% 89.61%,35.85% 88.86%,33.56% 88.12%,31.24% 87.36%,28.87% 86.60%,26.45% 85.81%,23.95% 85.00%,21.34% 84.15%,18.62% 83.26%,15.73% 82.33%,13.39% 80.72%,11.67% 78.54%,10.08% 76.26%,8.67% 73.86%,8.67% 70.76%,8.67% 67.83%,8.67% 65.04%,8.67% 62.37%,8.67% 59.80%,8.67% 57.29%,8.67% 54.83%,8.67% 52.41%,8.67% 50.00%,8.67% 47.59%,8.67% 45.17%,8.67% 42.71%,8.67% 40.20%,8.67% 37.63%,8.67% 34.96%,8.67% 32.17%,8.67% 29.24%,8.67% 26.14%,10.08% 23.74%,11.67% 21.46%,13.39% 19.28%,15.73% 17.67%,18.62% 16.74%,21.34% 15.85%,23.95% 15.00%,26.45% 14.19%,28.87% 13.40%,31.24% 12.64%,33.56% 11.88%,35.85% 11.14%,38.14% 10.39%,40.44% 9.65%,42.75% 8.89%,45.11% 8.13%,47.52% 7.35%,50.00% 6.54%,52.58% 5.70%,55.28% 4.82%,58.13% 3.90%,61.02% 3.50%,63.70% 4.22%,66.34% 5.10%,68.93% 6.12%,70.88% 8.42%,72.62% 10.82%,74.28% 13.09%,75.86% 15.27%,77.38% 17.37%,78.86% 19.41%,80.31% 21.40%,81.74% 23.37%,83.16% 25.32%,84.57% 27.26%,85.99% 29.22%,87.43% 31.20%,88.90% 33.22%,90.41% 35.29%,91.96% 37.44%,93.59% 39.67%,95.29% 42.01%,97.09% 44.50%,97.70% 47.22%);transform:rotate(180deg)}
@@ -11965,7 +12168,7 @@ class CMAP{async fetch({name}){const r=await fetch(base()+'/api/library/pdfjs/cm
 const load=ZhiboPDFjs.getDocument({...source,isEvalSupported:false,useWasm:false,useSystemFonts:true,useWorkerFetch:false,CMapReaderFactory:CMAP,StandardFontDataFactory:FONTS});task=load;const documentPdf=await load.promise;if(ticket!==epoch){load.destroy().catch(()=>{});return;}pdf=documentPdf;area.querySelector('.pdf-total').textContent='/ '+Math.max(1,pdf.numPages-(book.printedPageOffset||0))+'（书面）';area.querySelector('.pdf-page').max=Math.max(1,pdf.numPages-(book.printedPageOffset||0));pageNo=Math.min(pdf.numPages,pageNo);const go=n=>{pageNo=Math.max(1,Math.min(pdf.numPages,Math.trunc(n)||1));paint(ticket);};bindToc(area,book,go);area.querySelector('.pdf-prev').onclick=()=>go(pageNo-(singlePage()?1:2));area.querySelector('.pdf-next').onclick=()=>go(pageNo+(singlePage()?1:2));area.querySelector('.pdf-page').onchange=e=>go(Number(e.target.value)+(book.printedPageOffset||0));const setZoom=n=>{zoom=Math.max(.5,Math.min(2.5,n));paint(ticket);};area.querySelector('.pdf-zoom-in').onclick=()=>setZoom(zoom+.2);area.querySelector('.pdf-zoom-out').onclick=()=>setZoom(zoom-.2);area.querySelector('.pdf-fit').onclick=()=>setZoom(1);observer=new ResizeObserver(schedulePaint);observer.observe(area.querySelector('.pdf-stage'));await paint(ticket);animate(area);return true;}catch(error){if(ticket===epoch&&error.name!=='AbortError'){area.querySelector('.pdf-status').innerHTML=E(ZhiboFriendlyError(error))+' <button type="button" class="pdf-retry">重试</button>';area.querySelector('.pdf-retry').onclick=()=>open(id,options);}return false;}}
 let observedReaderSize='';function schedulePaint(entries){if(Array.isArray(entries)&&entries[0]?.contentRect){const box=entries[0].borderBoxSize?.[0],r=entries[0].contentRect,key=Math.round(box?.inlineSize||r.width)+':'+Math.round(box?.blockSize||r.height);if(key===observedReaderSize)return;observedReaderSize=key;}clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(pdf&&root)paint(epoch);},160);}
 async function paint(ticket){if(ticket!==epoch||!pdf||!root)return;const local=++renderEpoch,area=root.querySelector('.book-reading'),stage=area?.querySelector('.pdf-stage');if(!stage)return;for(const r of renderTasks)r.cancel();renderTasks=[];area.querySelector('.pdf-fit').textContent=singlePage()?'适合单页':'适合双页';area.querySelector('.pdf-zoom-value').textContent=Math.round(zoom*100)+'%';area.querySelector('.pdf-status').dataset.checked='false';area.querySelector('.pdf-status').innerHTML=busy('正在排版教材页面…');try{const numbers=[pageNo,...(!singlePage()&&pageNo<pdf.numPages?[pageNo+1]:[])],pages=await Promise.all(numbers.map(n=>pdf.getPage(n)));if(ticket!==epoch||local!==renderEpoch)return;const natural=pages.map(p=>p.getViewport({scale:1})),totalWidth=natural.reduce((n,p)=>n+p.width,0),maxHeight=Math.max(...natural.map(p=>p.height)),fit=Math.min((stage.clientWidth-42)/totalWidth,(stage.clientHeight-26)/maxHeight),scale=Math.max(.05,fit)*zoom,dpr=Math.min(devicePixelRatio||1,document.documentElement.classList.contains('phone-layout')?3:1.5),spread=stage.querySelector('.pdf-spread');spread.innerHTML=numbers.map(n=>'<div class="pdf-paper" data-pdf-page="'+n+'"><canvas aria-label="教材第'+n+'页"></canvas><small>'+(printed(n)===null?'PDF 第 '+n+' 页':'第 '+printed(n)+' 页')+'</small></div>').join('');const canvases=spread.querySelectorAll('canvas'),prepared=[];textPages=[];for(let i=0;i<pages.length;i++){const p=pages[i],vp=p.getViewport({scale}),canvas=canvases[i];canvas.width=Math.ceil(vp.width*dpr);canvas.height=Math.ceil(vp.height*dpr);canvas.style.width=vp.width+'px';canvas.style.height=vp.height+'px';const render=p.render({canvasContext:canvas.getContext('2d'),viewport:vp,transform:dpr===1?null:[dpr,0,0,dpr,0,0]});renderTasks.push(render);await render.promise;if(ticket!==epoch||local!==renderEpoch)return;const items=(await p.getTextContent()).items;if(ticket!==epoch||local!==renderEpoch||!root)return;prepared.push({canvas,viewport:vp,items,number:numbers[i]});}textPages=prepared;markToc(area);area.querySelector('.pdf-page').value=printed(pageNo)||1;area.querySelector('.pdf-zoom-value').textContent=Math.round(zoom*100)+'%';area.querySelector('.pdf-status').dataset.checked='true';area.querySelector('.pdf-status').textContent='书面 '+numbers.map(label).join('—')+' 页 · '+(singlePage()?'单页':'双页');area.querySelector('.pdf-prev').textContent=singlePage()?'上一页':'上一组';area.querySelector('.pdf-next').textContent=singlePage()?'下一页':'下一组';area.querySelector('.pdf-prev').disabled=pageNo===1;area.querySelector('.pdf-next').disabled=pageNo>=pdf.numPages-(singlePage()?0:1);announce();}catch(error){if(error.name!=='RenderingCancelledException'&&ticket===epoch&&local===renderEpoch&&root)area.querySelector('.pdf-status').textContent=ZhiboFriendlyError(rangeProblem||error);}}
-function textInRegion(region){if(!isVisible())return '';return textPages.map(({canvas,viewport:vp,items,number})=>{const r=canvas.getBoundingClientRect(),sx=r.width/vp.width,sy=r.height/vp.height;return '[书面第'+label(number)+'页 / PDF第'+number+'页] '+items.filter(item=>{if(!region)return true;const m=ZhiboPDFjs.Util.transform(vp.transform,item.transform),h=Math.hypot(m[2],m[3]),b={left:r.left+m[4]*sx,top:r.top+(m[5]-h)*sy,right:r.left+(m[4]+item.width*vp.scale)*sx,bottom:r.top+m[5]*sy};return b.right>=region.left&&b.left<=region.right&&b.bottom>=region.top&&b.top<=region.bottom;}).map(x=>x.str).join(' ');}).join('\n');}
+function textInRegion(region){if(!isVisible())return '';return textPages.map(({canvas,viewport:vp,items,number})=>{const r=canvas.getBoundingClientRect(),sx=r.width/vp.width,sy=r.height/vp.height;return '[书面第'+label(number)+'页 / PDF第'+number+'页] '+items.filter(item=>{if(!region)return true;const m=ZhiboPDFjs.Util.transform(vp.transform,item.transform),h=Math.hypot(m[2],m[3]),b={left:r.left+m[4]*sx,top:r.top+(m[5]-h)*sy,right:r.left+(m[4]+item.width*vp.scale)*sx,bottom:r.top+m[5]*sy};return region.hit?region.hit(b):b.right>=region.left&&b.left<=region.right&&b.bottom>=region.top&&b.top<=region.bottom;}).map(x=>x.str).join(' ');}).join('\n');}
 function mount(container){
  unmount();
  const r=root=container.querySelector('.local-textbooks');
@@ -13328,11 +13531,13 @@ class DragGesture {
 
  function currentRoot(){return document.body.classList.contains('mode-open')?(window.ZhiboNavigation?.root||workspace):document.getElementById('home-screen');}
  function pageIdentity(){const root=currentRoot();return root.querySelector('#lesson-detail-screen:not([hidden]) h2')?.textContent||(root.querySelector('#sim-title')?.textContent?'互动实验 · '+root.querySelector('#sim-title').textContent:'')||window.ZhiboTextbooks?.contextTitle()||root.querySelector('.page-heading h2')?.textContent||'智博AI学 · 主页';}
- function intersects(a,b){return a.right>=b.left&&a.left<=b.right&&a.bottom>=b.top&&a.top<=b.bottom;}
+ function intersects(a,b){if(b.hit)return b.hit(a);return a.right>=b.left&&a.left<=b.right&&a.bottom>=b.top&&a.top<=b.bottom;}
  function readable(root,region=null){
    const seen=new Set();
    function walk(node){
-     if(node.nodeType===3){const text=node.textContent;if(!text.trim())return '';if(region){const range=document.createRange();range.selectNodeContents(node);if(![...range.getClientRects()].some(r=>intersects(r,region)))return '';}return text;}
+     if(node.nodeType===3){const text=node.textContent;if(!text.trim())return '';if(region){const range=document.createRange();range.selectNodeContents(node);if(![...range.getClientRects()].some(r=>intersects(r,region)))return '';
+ if(region.hit){let out='',gap=false;for(let i=0;i<text.length;){const end=i+(text.codePointAt(i)>65535?2:1);range.setStart(node,i);range.setEnd(node,end);if(region.hit(range.getBoundingClientRect())){if(gap&&out)out+=' … ';out+=text.slice(i,end);gap=false}else gap=true;i=end}return out}
+ }return text;}
      if(node.nodeType!==1&&node.nodeType!==11)return '';
      if(node.nodeType===11)return [...node.childNodes].map(walk).join(' ');
      if(node.matches('script,style,select,option,.assistant-dialog,[hidden],[aria-hidden="true"]'))return '';
@@ -13386,12 +13591,327 @@ class DragGesture {
 
  function refreshContext(){const next=pageIdentity();if(identity&&identity!==next){setQuote('');lastSelection='';}identity=next;one('.assistant-page-name').textContent=identity;}
  function setQuote(text){quote=text.slice(0,8000);one('.assistant-quote').hidden=!quote;quoteFold.open=true;one('.assistant-quote-text').innerHTML=rich(quote);}
- function open(){if(window.ZhiboCustomFlow?.locked)return;if((!panel.hidden||captureCleanup)&&!learningMode){close();return;}if(learningMode){
+ let phoneAI=null;function openDialog(){if(window.ZhiboCustomFlow?.locked)return;if((!panel.hidden||captureCleanup)&&!learningMode){close();return;}if(learningMode){
      if(panel.classList.contains('history-drawer'))one('.assistant-history').hidden=true;
      queueMicrotask(()=>question.focus({preventScroll:true}));
      return;
    }document.querySelector('.workspace-body')?.style.setProperty('--assistant-reading-width',workspace.clientWidth+'px');if(!window.ZhiboAuth?.token){window.ZhiboAuth?.requireLogin();return;}restoreFocus=document.activeElement;panel.hidden=false;panel.setAttribute('open','');trigger.setAttribute('aria-expanded','true');refreshContext();syncDock();connect().then(()=>refreshHistory());question.focus({preventScroll:true});}
- function close(){one('.assistant-expand').textContent='↗ 大屏';one('.assistant-expand').setAttribute('aria-expanded','false');panel.classList.remove('assistant-wide');document.querySelector('.workspace-body')?.classList.remove('assistant-wide-layout');if(learningMode)return;captureCleanup?.();captureCleanup=null;panel.hidden=true;panel.removeAttribute('open');trigger.setAttribute('aria-expanded','false');syncDock();restoreFocus?.focus({preventScroll:true});}
+ function open(){if(phoneAI?.mobile()&&panel.hidden&&!captureCleanup){phoneAI.toggleMenu();return;}openDialog();}
+ function installPhoneAI(){
+ const html=document.documentElement;
+ const demo=location.protocol==='file:'&&location.hash==='#ai-demo';
+ const mobile=()=>html.hasAttribute('data-mobile-drawer')&&!learningMode;
+ const ui=document.createElement('div');ui.id='za';
+ const paths={box:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5M9 9h6v6H9z',pen:'M4 16 16 4l4 4L8 20H4zM13 7l4 4M3 21h16',text:'M5 8V5h14v3m-7-3v14m-4 0h8',back:'M15 5l-7 7 7 7',plus:'M5 12h14M12 5v14',send:'M12 20V4m-7 7 7-7 7 7',up:'M5 15l7-7 7 7',undo:'M9 5l-5 5 5 5M5 10h9a6 6 0 0 1 0 12',expand:'M4 10V4h6m4 16h6v-6M4 4l6 6m4 4 6 6',close:'M6 6l12 12M6 18 18 6',chat:'M3 4h18v13H9l-6 4zM8 9h8m-8 4h5'};
+ const icon=n=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>';
+ ui.innerHTML=`
+ <article class="sample" hidden></article>
+ <div class="veil" hidden></div><nav class="menu paper" id="za-ask-menu" role="group" aria-label="提问方式" hidden><button type="button" data-act="rect">${icon('box')}框选提问</button><button type="button" data-act="ink">${icon('pen')}涂抹提问</button><button type="button" data-act="type">${icon('text')}文字提问</button><button type="button" data-act="resume" hidden>${icon('chat')}继续对话</button></nav>
+ <div class="bar" hidden><button type="button" class="back" aria-label="收起助手">${icon('back')}</button><textarea rows="1" aria-label="输入问题" placeholder="输入你的问题…" maxlength="8000"></textarea><button type="button" class="more" aria-label="添加引用" aria-controls="za-ask-menu">${icon('plus')}</button><button type="button" class="primary send" aria-label="发送">${icon('send')}</button></div>
+ <div class="ref" hidden><div class="quote"><span></span><button type="button" aria-label="清除引用">${icon('close')}</button></div><div class="quick"><button type="button">解释一下</button><button type="button">给我提示</button><button type="button">详细解答</button></div></div>
+ <canvas class="draw" hidden></canvas><div class="tools paper" hidden><div class="lg-grab" title="拖动画笔工具栏" aria-label="拖动画笔工具栏"></div><small role="status"></small><div class="brush"><label for="zaSize">笔宽</label><input type="range" min="8" max="48" value="22" id="zaSize"><output>22 px</output></div><div><button type="button" class="undo" aria-label="撤销">${icon('undo')}</button><button type="button" class="rub" aria-pressed="false">擦除</button><button type="button" class="clear">清空</button><button type="button" class="cancel">取消</button><button type="button" class="primary ok">完成</button></div></div>
+ <section class="answer paper" hidden><div class="head"><strong>AI 助手</strong><button type="button" class="history" title="对话历史、上传图片和讲解设置">更多</button><button type="button" class="retry" aria-label="重新生成" title="重新发送上一个问题">重答</button><button type="button" class="copy" title="复制最近的回答">复制</button><button type="button" class="wide" aria-label="切换全屏" title="切换全屏">${icon('expand')}</button><button type="button" class="fold" aria-label="收起回答" title="收起回答">${icon('up')}</button></div><div class="state" role="status"></div><button type="button" class="grip" aria-label="拖动调节回答高度，点击收起"></button></section>
+ <i class="lg-tip" hidden></i>`;
+ document.body.append(ui);
+ const el=s=>ui.querySelector(s),bar=el('.bar'),input=el('textarea'),answer=el('.answer'),canvas=el('canvas'),menu=el('.menu'),sample=el('.sample'),ref=el('.ref'),tools=el('.tools'),hint=el('.tools small'),state=el('.state'),grab=el('.lg-grab'),tip=el('.lg-tip');
+ const source=()=>demo&&!sample.hidden?sample:currentRoot();
+ let previousAsk='',previousQuote='',mode='',part=.5,returnAnswer=false,anchor=null,shift=null,log=false;
+ const place=document.createComment('message position'),guidePlace=document.createComment('guide position');
+ messages.before(place);guideCard.before(guidePlace);
+
+ function syncState(){
+  const active=!menu.hidden||!bar.hidden||!answer.hidden||!!mode;
+  html.classList.toggle('za-editing',active);
+  if(!menu.hidden){
+   const origin=(!bar.hidden?el('.more'):trigger).getBoundingClientRect();
+   menu.style.right=Math.max(10,Math.min(innerWidth-menu.offsetWidth-10,innerWidth-origin.right))+'px';
+   menu.style.top='calc(var(--edge) + 6px)';
+  }
+ }
+ function layout(){
+  ui.style.zoom=String(1/(window.ZhiboDisplay?.scale||1));
+  const v=window.visualViewport,topEl=document.querySelector('.top'),edge=Math.max(48,topEl?topEl.getBoundingClientRect().bottom:52);
+  ui.style.setProperty('--edge',edge+'px');ui.style.top=(v?.offsetTop||0)+'px';ui.style.height=(v?.height||innerHeight)+'px';
+  ui.style.setProperty('--bottom',(bar.offsetHeight||edge)+'px');
+ }
+ let screenWidth=innerWidth;
+ const resize=()=>{layout();if(mode){if(screenWidth!==innerWidth)resetDraw();else paint()}screenWidth=innerWidth;syncState()};
+ addEventListener('resize',()=>{if(!mobile())hide();resize()});
+ window.visualViewport?.addEventListener('resize',resize);window.visualViewport?.addEventListener('scroll',layout);
+ new ResizeObserver(layout).observe(bar);
+
+ function choices(on){
+  menu.hidden=el('.veil').hidden=!on;
+  el('[data-act=resume]').hidden=!log&&!messages.querySelector('article');
+  trigger.setAttribute('aria-expanded',String(on||!bar.hidden));
+  layout();syncState();
+ }
+ function quoteUI(){
+  ref.hidden=bar.hidden||!!mode||!quote||!answer.hidden;
+  el('.quote span').textContent=quote;
+  input.placeholder=mode?'可选填问题，选好后发送':quote?'针对引用提问…':log?'继续提问…':'输入你的问题…';
+  syncState();
+ }
+ function undoShift(){
+  if(!shift)return;
+  const {node,old,priority,original,seen,overflow}=shift;
+  const here=node.scrollTop;
+  if(node.isConnected){
+   if(old)node.style.setProperty('padding-top',old,priority);else node.style.removeProperty('padding-top');
+   node.style.overflowAnchor=overflow;
+   node.scrollTop=Math.abs(here-seen)<3?original:Math.max(0,here-shift.pad);
+  }
+  shift=null;
+ }
+ function avoid(){
+  if(!mobile()||!anchor||part===1||answer.hidden||shift)return;
+  const node=anchor.node;if(!node.isConnected||node===document.body)return;
+  const ratio=node.getBoundingClientRect().width/Math.max(1,node.offsetWidth)||1;
+  const target=answer.getBoundingClientRect().bottom+18;
+  const delta=(target-anchor.y)/ratio-anchor.scroll+node.scrollTop;
+  if(delta<=0)return;
+  const original=node.scrollTop,old=node.style.paddingTop,priority=node.style.getPropertyPriority('padding-top'),overflow=node.style.overflowAnchor;
+  node.style.overflowAnchor='none';
+  const pad=Math.max(0,Math.ceil(delta-original));
+  if(pad)node.style.setProperty('padding-top',(parseFloat(getComputedStyle(node).paddingTop)+pad)+'px','important');
+  node.scrollTop=Math.max(0,original-delta);
+  shift={node,original,seen:node.scrollTop,pad,old,priority,overflow};
+ }
+ function fold(){
+  answer.hidden=true;place.after(messages);guidePlace.after(guideCard);undoShift();quoteUI();
+ }
+ function hide(){
+  if(bar.hidden&&menu.hidden&&answer.hidden&&!mode){syncState();return;}
+  mode='';tip.hidden=tools.hidden=canvas.hidden=bar.hidden=ref.hidden=true;input.blur();fold();choices(false);anchor=null;syncState();
+ }
+ function showAnswer(size=.5){
+  el('.retry').disabled=!!abort||preparing||(!previousAsk&&!previousQuote);
+  part=size;answer.style.setProperty('--part',part);answer.hidden=false;
+  state.before(messages,guideCard);log=true;quoteUI();layout();messages.scrollTop=messages.scrollHeight;
+  if(size===.5)setTimeout(avoid,340);
+  syncState();
+ }
+ function start(action){
+  choices(false);bar.hidden=false;input.value=question.value;layout();refreshContext();
+  if(action==='resume'){showAnswer();return;}
+  returnAnswer=!answer.hidden;fold();
+  if(action==='type'){mode='';canvas.hidden=tools.hidden=true;quoteUI();input.focus({preventScroll:true});return;}
+  input.blur();mode=action;tools.hidden=canvas.hidden=false;quoteUI();resetDraw();
+ }
+ function update(){
+  if(!demo||sample.hidden)state.textContent=status.textContent;
+  el('.retry').disabled=!!abort||preparing||(!previousAsk&&!previousQuote);
+  if(abort&&quote&&!bar.hidden){setQuote('');quoteUI()}
+  el('.send').innerHTML=abort?'■':icon('send');el('.send').ariaLabel=abort?'停止回答':'发送';
+  if(!bar.hidden&&document.activeElement!==input)input.value=question.value;
+ }
+ new MutationObserver(update).observe(status,{childList:true,subtree:true,characterData:true});
+
+ function send(){
+  if(preparing||historyLoading)return;
+  if(abort){one('.assistant-stop').click();return;}
+  if(mode&&!finishDraw())return;
+  if(!input.value.trim()&&!quote&&!selectedGuideOption){input.focus();return;}
+  if((!demo||sample.hidden)&&!window.ZhiboAuth?.token){hide();window.ZhiboAuth?.requireLogin();return;}
+  previousAsk=input.value;previousQuote=quote;input.blur();question.value=input.value;showAnswer();input.style.height='40px';
+  if(demo&&!sample.hidden){
+   messages.querySelector('.assistant-intro')?.remove();
+   const ask=input.value.trim()||'解释一下';addMessage('user',ask+(quote?'\n引用：'+quote:''));
+   addMessage('assistant',ask==='给我提示'?'先把 x² + 6x 补成一个完全平方。想一想，(x + 3)² 比原式多了多少？':'用配方法改写原式：\n\n**f(x) = (x + 3)² − 4**\n\n平方项始终大于或等于 0。当 x = −3 时，平方项为 0，所以函数的最小值是 **−4**。');
+   messages.querySelector('article:last-child small').textContent='示例回答';
+   state.textContent='本地演示 · 未调用 AI 服务';question.value=input.value='';setQuote('');quoteUI();return;
+  }
+  one('.assistant-compose').requestSubmit();
+ }
+
+ input.oninput=()=>{question.value=input.value;input.style.height='40px';input.style.height=Math.min(84,input.scrollHeight)+'px'};
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+ el('.send').addEventListener('pointerdown',e=>e.preventDefault());
+ el('.send').onclick=send;el('.back').onclick=hide;el('.more').onclick=()=>choices(true);el('.veil').onclick=()=>choices(false);
+ menu.onclick=e=>{const b=e.target.closest('[data-act]');if(b)start(b.dataset.act)};
+ el('.quote button').onclick=()=>{setQuote('');anchor=null;quoteUI()};
+ el('.quick').onclick=e=>{if(e.target.tagName==='BUTTON'){input.value=e.target.textContent;send()}};
+ el('.fold').onclick=hide;el('.wide').onclick=()=>showAnswer(part===1?.5:1);
+ el('.history').onclick=()=>{hide();openDialog()};
+ el('.retry').onclick=()=>{if(abort||preparing||(!previousAsk&&!previousQuote))return;input.value=previousAsk;setQuote(previousQuote);send()};
+ el('.copy').onclick=async()=>{const text=messages.querySelectorAll('.assistant-message.assistant .assistant-message-body');try{await navigator.clipboard.writeText(text[text.length-1].innerText);state.textContent='已复制回答'}catch{state.textContent='请长按回答文字复制'}};
+
+ const grip=el('.grip');let from;
+ grip.onpointerdown=e=>{from=[e.clientY,answer.offsetHeight];grip.setPointerCapture(e.pointerId);answer.style.transition='none'};
+ grip.onpointermove=e=>{if(from)answer.style.setProperty('--part',Math.min(1,Math.max(.16,(from[1]+e.clientY-from[0])/(ui.clientHeight-bar.offsetHeight))))};
+ grip.onpointerup=e=>{if(!from)return;const dy=e.clientY-from[0],r=answer.offsetHeight/(ui.clientHeight-bar.offsetHeight);from=null;answer.style.transition='';if(Math.abs(dy)<5||r<.31)hide();else showAnswer(r>.74?1:.5)};
+ grip.onpointercancel=()=>{from=null;answer.style.transition='';showAnswer(part)};
+ grip.onclick=e=>{if(!e.detail)hide()};
+
+ let dragAt;
+ grab.onpointerdown=e=>{const r=tools.getBoundingClientRect();dragAt=[e.clientX-r.left,e.clientY-r.top];grab.setPointerCapture(e.pointerId)};
+ grab.onpointermove=e=>{
+  if(!grab.hasPointerCapture(e.pointerId))return;
+  const pos=(x,min,max)=>Math.max(min,Math.min(max,x));
+  Object.assign(tools.style,{left:pos(e.clientX-dragAt[0],6,ui.clientWidth-tools.offsetWidth-6)+'px',top:pos(e.clientY-dragAt[1]-ui.getBoundingClientRect().top,bar.offsetHeight+4,ui.clientHeight-tools.offsetHeight-5)+'px',bottom:'auto',transform:'none'});
+ };
+
+ let strokes=[],rect=null,stack=[],rub=false,active=null,scrollNode,origin,offset=0,paintRequest=0;
+ const touches=new Map(),ctx=canvas.getContext('2d'),width=el('input');
+ const scrollScale=()=>scrollNode?.getBoundingClientRect().width/Math.max(1,scrollNode?.offsetWidth||1)||1;
+ const corners=()=>rect?[[rect.left,rect.top],[rect.right,rect.top],[rect.right,rect.bottom],[rect.left,rect.bottom]]:[];
+
+ width.addEventListener('input',()=>{
+  el('output').textContent=width.value+' px';
+  const r=width.getBoundingClientRect();tip.hidden=false;
+  Object.assign(tip.style,{width:width.value+'px',height:width.value+'px',left:r.x+r.width*(width.value-8)/40+'px',top:(r.y-ui.getBoundingClientRect().top-30)+'px'});
+ });
+ for(const ev of ['change','blur','pointercancel','pointerup'])width.addEventListener(ev,()=>{tip.hidden=true});
+
+ function paint(){
+  const d=Math.min(2,devicePixelRatio||1),w=Math.round(canvas.clientWidth*d),h=Math.round(canvas.clientHeight*d);
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);
+  ctx.scale(d,d);ctx.translate(0,-canvas.getBoundingClientRect().top-offset);
+  ctx.strokeStyle='#2373df';ctx.lineWidth=2;
+  if(rect){
+   const {left:x,top:y,right,bottom}=rect;
+   ctx.fillStyle='#0b1d3938';ctx.fillRect(0,-100000,innerWidth,200000);ctx.clearRect(x,y,right-x,bottom-y);
+   ctx.strokeRect(x,y,right-x,bottom-y);ctx.fillStyle='white';
+   for(const [a,b] of corners()){ctx.beginPath();ctx.arc(a,b,7,0,7);ctx.fill();ctx.stroke()}
+  }
+  ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#ffc322';canvas.style.opacity=rect?'1':'.48';
+  for(const s of strokes){ctx.lineWidth=s.w;ctx.beginPath();ctx.moveTo(...s.p[0]);for(const p of s.p)ctx.lineTo(...p);ctx.stroke()}
+  el('.undo').disabled=!stack.length;el('.ok').disabled=!rect&&!strokes.length;
+ }
+ function resetDraw(){
+  tools.style.removeProperty('top');tools.style.removeProperty('bottom');tools.style.removeProperty('left');tools.style.removeProperty('transform');
+  rect=null;strokes=[];stack=[];rub=false;touches.clear();active=null;
+  const root=source();scrollNode=root;
+  while(scrollNode!==workspace&&scrollNode!==sample&&scrollNode.parentElement&&scrollNode.scrollHeight<=scrollNode.clientHeight+2)scrollNode=scrollNode.parentElement;
+  if(root===sample||!workspace.contains(scrollNode))scrollNode=workspace;
+  origin=scrollNode.scrollTop;offset=0;
+  el('.rub').hidden=el('.brush').hidden=mode==='rect';el('.rub').setAttribute('aria-pressed','false');
+  hint.textContent=mode==='rect'?'拖动框选，拖动四角调整范围':'单指涂抹 · 双指滚动 · 擦除整笔';paint();
+ }
+ el('.rub').onclick=()=>{rub=!rub;el('.rub').setAttribute('aria-pressed',String(rub))};
+ function save(){stack.push([rect,strokes.slice()]);if(stack.length>50)stack.shift()}
+ function undo(){if(stack.length){[rect,strokes]=stack.pop();paint()}}
+ el('.undo').onclick=undo;el('.clear').onclick=()=>{save();rect=null;strokes=[];paint()};
+ function move(x,y){
+  if(mode==='rect'){const [a,b]=active;rect={left:Math.min(x,a),right:Math.max(x,a),top:Math.min(y,b),bottom:Math.max(y,b)}}
+  else if(rub)strokes=strokes.filter(s=>!s.p.some(([a,b])=>Math.hypot(x-a,y-b)<s.w/2+10));
+  else{const p=active.p,[a,b]=p[p.length-1],n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/4));for(let i=1;i<=n;i++)p.push([a+(x-a)*i/n,b+(y-b)*i/n])}
+  if(!paintRequest)paintRequest=requestAnimationFrame(()=>{paintRequest=0;if(mode)paint()});
+ }
+ canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,e.clientY);
+  if(touches.size>1){if(active)undo();active=null;return}
+  const x=e.clientX,y=e.clientY+offset;save();
+  if(mode==='rect'){const list=corners(),i=list.findIndex(([a,b])=>Math.hypot(x-a,y-b)<24);active=i<0?[x,y]:list[(i+2)%4]}
+  else{active={w:+width.value,p:[[x,y]]};if(!rub)strokes.push(active)}
+  move(x,y);
+ };
+ canvas.onpointermove=e=>{
+  if(!touches.has(e.pointerId))return;
+  const dy=e.clientY-touches.get(e.pointerId);touches.set(e.pointerId,e.clientY);
+  if(touches.size>1){const scale=scrollScale();scrollNode.scrollTop-=dy/touches.size/scale;offset=(scrollNode.scrollTop-origin)*scale;paint()}
+  else if(active)move(e.clientX,e.clientY+offset);
+ };
+ canvas.onpointerup=canvas.onpointercancel=e=>{touches.delete(e.pointerId);active=null};
+ canvas.addEventListener('wheel',e=>{
+  if(!mode||e.ctrlKey||active)return;e.preventDefault();
+  scrollNode.scrollTop+=e.deltaY*(e.deltaMode===1?16:1);
+  offset=(scrollNode.scrollTop-origin)*scrollScale();paint();
+ },{passive:false});
+
+ function stopDraw(){mode='';tip.hidden=canvas.hidden=tools.hidden=true;touches.clear();quoteUI()}
+ el('.cancel').onclick=()=>{stopDraw();if(returnAnswer)showAnswer();else if(!quote&&!input.value)hide()};
+ function finishDraw(){
+  if(!rect&&!strokes.length){hint.textContent='请先选择要提问的内容';return false}
+  if(rect&&(rect.right-rect.left<6||rect.bottom-rect.top<6)){hint.textContent='请框选更大的区域';return false}
+  const region={left:Infinity,right:-Infinity,top:Infinity,bottom:-Infinity};
+  if(rect){
+   Object.assign(region,rect,{top:rect.top-offset,bottom:rect.bottom-offset});
+   const bounds={...region};region.hit=r=>intersects(r,bounds);
+  }else{
+   const lines=new Map();
+   for(const stroke of strokes){
+    const radius=stroke.w/2;
+    for(const [x,y0] of stroke.p){
+     const y=y0-offset;
+     region.left=Math.min(region.left,x-radius);region.right=Math.max(region.right,x+radius);
+     region.top=Math.min(region.top,y-radius);region.bottom=Math.max(region.bottom,y+radius);
+     for(let row=Math.floor((y-radius)/20);row<=Math.floor((y+radius)/20);row++){
+      if(!lines.has(row))lines.set(row,[]);lines.get(row).push([x,y,radius]);
+     }
+    }
+   }
+   const bounds={...region};
+   region.hit=r=>{
+    if(!intersects(r,bounds))return false;
+    for(let row=Math.floor(Math.max(region.top,r.top)/20);row<=Math.floor(Math.min(region.bottom,r.bottom)/20);row++){
+     for(const [x,y,radius] of lines.get(row)||[]){
+      const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);
+      if(dx*dx+dy*dy<=radius*radius)return true;
+     }
+    }
+    return false;
+   };
+  }
+  const text=readable(source(),region);
+  if(!text.replace(/\[当前教材页文字\]|\[书面第.*?页 \/ PDF第.*?页\]/g,'').trim()||text.includes('未提取到可读文字')||text.includes('未作为')){hint.textContent='没有读到文字，请重选或改用文字提问';return false}
+  anchor={node:scrollNode,y:region.top,scroll:scrollNode.scrollTop};setQuote(text);stopDraw();return true;
+ }
+ el('.ok').onclick=finishDraw;
+
+ function toggleMenu(){
+  if(!mobile()||!panel.hidden||captureCleanup||window.ZhiboCustomFlow?.locked)return false;
+  if(document.querySelector('#workspace.mobile-nav-open'))document.querySelector('.sidebar-collapse')?.click();
+  if(!bar.hidden&&menu.hidden){hide();return true;}
+  choices(menu.hidden);
+  return true;
+ }
+ trigger.addEventListener('click',e=>{
+  if(!mobile()||!panel.hidden||captureCleanup||window.ZhiboCustomFlow?.locked)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  toggleMenu();
+ },true);
+
+ const adjustFocus=()=>{if(!menu.hidden)menu.querySelector('button')?.focus({preventScroll:true})};
+ trigger.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&mobile())requestAnimationFrame(adjustFocus)});
+ menu.addEventListener('keydown',e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
+  const list=Array.from(menu.querySelectorAll('button:not([hidden])')),index=list.indexOf(document.activeElement);
+  list[(index+list.length+(e.key==='ArrowDown'?1:-1))%list.length]?.focus();
+ });
+ document.addEventListener('keydown',e=>{
+  if(mode&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'&&document.activeElement!==input){e.preventDefault();undo();return}
+  if(e.key==='Escape'){if(!menu.hidden)choices(false);else if(!bar.hidden)hide()}
+ });
+ document.addEventListener('zhibo-page-change',()=>{
+  if(!bar.hidden||!menu.hidden)hide();
+  log=false;previousAsk=previousQuote='';
+  if(!sample.hidden){el('.history').hidden=false;el('.head strong').textContent='AI 助手';state.textContent='';sample.hidden=true}
+ });
+ document.addEventListener('zhibo-auth-change',()=>{if(!bar.hidden)hide();log=false;previousAsk=previousQuote=''});
+ new MutationObserver(()=>{if(!mobile()&&(!bar.hidden||!menu.hidden))hide();if(!tools.hidden)layout();syncState()}).observe(html,{attributes:true,attributeFilter:['data-appearance','data-mobile-drawer']});
+ new MutationObserver(()=>{
+  if(!bar.hidden&&answer.hidden&&mode)paint();
+  if(!answer.hidden)el('.retry').disabled=!!abort||preparing||(!previousAsk&&!previousQuote);
+ }).observe(bar,{attributes:true,attributeFilter:['hidden']});
+
+ if(demo){
+  sample.innerHTML='<small>本地交互演示　/　数学 · 二次函数</small><h2>如何找到函数的最小值？</h2><p>试着框选下面的公式，或用荧光笔涂抹其中一行，再向 AI 助手提问。</p><section>例题 01<b>f(x) = x² + 6x + 5</b>当 x 取何值时，函数有最小值？</section><h3>从配方开始</h3><p>把一次项系数的一半平方，得到 9。加上 9，再减去 9，原式的值不变。</p><b>x² + 6x + 9 − 9 + 5</b><b>= (x + 3)² − 4</b><p>想一想，平方项最小可以是多少？</p><button type="button" class="leave">结束演示</button>';
+  el('.history').hidden=true;el('.head strong').textContent='AI 助手 · 演示';
+  sample.querySelector('.leave').onclick=()=>{location.replace(location.href.split('#')[0]+'?preview=normal')};
+  window.addEventListener('message',e=>{
+   if(e.source!==parent||!['pixel','sytm','material'].includes(e.data?.zaStyle))return;
+   html.dataset.appearance=e.data.zaStyle;
+   html.dataset.colorMode=e.data.dark?'dark':'light';
+   requestAnimationFrame(layout);
+  });
+  window.zaSample=()=>{sample.hidden=false;layout();choices(true)};
+ }
+ return {mobile,hide,toggleMenu};
+}
+ phoneAI=installPhoneAI();
+ function close(){phoneAI?.hide();one('.assistant-expand').textContent='↗ 大屏';one('.assistant-expand').setAttribute('aria-expanded','false');panel.classList.remove('assistant-wide');document.querySelector('.workspace-body')?.classList.remove('assistant-wide-layout');if(learningMode)return;captureCleanup?.();captureCleanup=null;panel.hidden=true;panel.removeAttribute('open');trigger.setAttribute('aria-expanded','false');syncDock();restoreFocus?.focus({preventScroll:true});}
  trigger.onclick=open;one('#assistant-close').onclick=close;one('.assistant-clear-quote').onclick=()=>setQuote('');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!captureCleanup)close();});
  document.addEventListener('selectionchange',()=>{const selection=getSelection();if(selection?.rangeCount&&selection.toString().trim()&&currentRoot().contains(selection.anchorNode)&&!panel.contains(selection.anchorNode)){lastSelection=selection.toString().trim().slice(0,8000);selectionIdentity=pageIdentity();}});
  function beginCapture(mode){
@@ -13495,7 +14015,7 @@ class DragGesture {
    if(!connection?.ready){status.textContent=serverError||'本机服务尚未就绪';return;}
    if(personaSelect.value==='custom'&&!personaInput.value.trim()){status.textContent='请填写自定义讲解';one('.assistant-settings').open=true;personaInput.focus();return;}
    persist();refreshContext();const selection=quote,page=readable(currentRoot());const submittedImages=window.ZhiboLearningImages?.peek?.('assistant')||[];const payload={images:submittedImages,conversationId:activeId,question:input,context:page,quote:selection,pageTitle:identity,model:config.model,personaId:personaSelect.value,customPersona:personaSelect.value==='custom'?personaInput.value:'',roleMode:'auto',guidedAnswer:guidedPayload(input),skipGuidance:skipGuidanceNext||switchingTopic(input)};skipGuidanceNext=false;
-   pendingTeacherFeedback=null;clearGuide();let returnedGuide=null;one('.assistant-intro')?.remove();addMessage('user',input,{images:submittedImages});setQuote('');lastSelection='';selectionIdentity='';window.ZhiboLearningImages?.clear?.('assistant');const output=addMessage('assistant',''),thinking=startThinking(output.body);pendingHeader=output.tag;question.value='';abort=new AbortController();const controller=abort;
+   pendingTeacherFeedback=null;clearGuide();let returnedGuide=null;messages.querySelector('.assistant-intro')?.remove();addMessage('user',input,{images:submittedImages});setQuote('');lastSelection='';selectionIdentity='';window.ZhiboLearningImages?.clear?.('assistant');const output=addMessage('assistant',''),thinking=startThinking(output.body);pendingHeader=output.tag;question.value='';abort=new AbortController();const controller=abort;
    const isCurrent=()=>submissionEpoch===uiEpoch&&abort===controller;
    const typer=createAnswerTyper(thinking,{isCurrent,signal:controller.signal,onPaint:()=>{messages.scrollTop=messages.scrollHeight;}});
    pendingThinking={stop(){thinking.stop();typer.cancel();}};
@@ -16308,7 +16828,7 @@ window.ZhiboM3Particles=home=>{
   const button=event.target.closest('.sidebar-collapse');
   if(button){event.preventDefault();event.stopImmediatePropagation();settle(target!==1&&progress<.99);return true;}
   if(event.target===mask){event.preventDefault();event.stopImmediatePropagation();settle(false);return true;}
-  const navigation=event.target.closest('.workspace-nav,.home-link');
+  const navigation=event.target.closest('.workspace-nav,.home-link,[data-zgo]');
   if(navigation&&progress>0){
    event.preventDefault();event.stopImmediatePropagation();
    const activate=()=>{
@@ -16401,7 +16921,50 @@ window.ZhiboM3Particles=home=>{
   if(!welcome){welcome=document.createElement('p');welcome.className='home-login-welcome';welcome.setAttribute('role','status');hero.querySelector('.actions').before(welcome);}
   welcome.textContent='欢迎回来，'+window.ZhiboAuth.username;
  });
-})();</script></body></html>
+})();
+;(()=>{
+ 'use strict';
+ const q=s=>document.querySelector(s),side=q('.workspace-sidebar');
+ if(!side||side.querySelector('.zdock'))return;
+ const icon=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+ side.insertAdjacentHTML('beforeend',`<div class="zdock"><button type="button" data-zgo=".account-badge">${icon('M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0')}个人主页</button><button type="button" class="zopen">${icon('M4 7h4m4 0h8M4 17h8m4 0h4M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M16 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0')}设置</button></div>
+ <section class="zprefs"><button type="button" class="zback">‹　设置</button>
+ <small>外观与显示</small>
+ <button type="button" data-zgo="#appearance-toggle">主题设置<span>›</span></button>
+ <button type="button" class="zdark">深色模式<span></span></button>
+ <button type="button" data-zgo=".phone-direction-toggle">阅读方向<span class="zdir"></span></button>
+ <button type="button" class="zfull">全屏模式<span>›</span></button>
+ <small>消息</small><button type="button" class="znotice" data-zgo=".site-notice-reopen">网站通知<span></span></button>
+ <small>帮助与关于</small><button type="button" class="zfeedback" data-zgo=".sidebar-foot [data-view=feedback]">问题反馈<span>›</span></button>
+ <button type="button" data-zgo=".sidebar-foot [data-view=about]">关于作者<span>›</span></button></section>`);
+ const icp=q('.icp-registration');
+ if(icp){const link=icp.cloneNode(true);link.removeAttribute('class');q('.zprefs').append(link);}
+ function refresh(){
+  const dark=document.documentElement.dataset.colorMode==='dark';
+  q('.zdark span').textContent=dark?'已开启':'已关闭';q('.zdark').setAttribute('aria-pressed',String(dark));
+  q('.zdir').textContent=document.documentElement.dataset.phoneOrientation==='portrait'?'竖屏 ›':'横屏 ›';
+  const fullBtn=q('#phone-fullscreen');
+  if(fullBtn)q('.zfull').hidden=fullBtn.hidden;
+  const notice=q('.site-notice-reopen');
+  if(notice){
+   q('.znotice').disabled=notice.hidden;q('.znotice span').textContent=notice.hidden?'暂无通知':'查看 ›';
+   const detailText=q('.site-notice-detail p')?.textContent||'';
+   const fresh=!notice.hidden&&detailText!==sessionStorage.getItem('zb-notice-read');
+   for(const s of ['.znotice','.zopen','.sidebar-collapse'])q(s)?.classList.toggle('znew',fresh);
+  }
+ }
+ q('.zopen').onclick=()=>{refresh();side.classList.add('zsettings');q('.zprefs').scrollTop=0;q('.zback').focus({preventScroll:true})};
+ q('.zback').onclick=()=>{side.classList.remove('zsettings');q('.zopen').focus({preventScroll:true})};
+ q('.zdark').onclick=()=>{q('.theme-toggle:not(.appearance-toggle)')?.click();refresh()};
+ q('.zfull').onclick=()=>{q('#phone-fullscreen')?.click();q('.sidebar-collapse')?.click()};
+ side.querySelectorAll('[data-zgo]').forEach(b=>b.onclick=()=>{
+  if(b.matches('.znotice')){sessionStorage.setItem('zb-notice-read',q('.site-notice-detail p')?.textContent||'');refresh()}
+  q(b.dataset.zgo)?.click()
+ });
+ new MutationObserver(()=>{if(side.getAttribute('aria-hidden')!=='false')side.classList.remove('zsettings')}).observe(side,{attributes:true,attributeFilter:['aria-hidden']});
+ document.addEventListener('ap-mode',refresh);document.addEventListener('zhibo-site-status',refresh);document.addEventListener('fullscreenchange',refresh);refresh();
+})();
+</script></body></html>
 
 
 
